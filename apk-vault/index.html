@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07181c" />
+    <title>Anivo — Trusted apps, direct from the maker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="nav wrap">
+      <a class="brand" href="#top" aria-label="Anivo, created by Ankit Kumar Tripathy"><span class="brand-mark">AKT</span><span class="brand-copy">ANI<span class="accent">VO</span><small>CREATED BY ANKIT KUMAR TRIPATHY</small></span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#catalog">Explore apps</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <button class="owner-button" id="adminTrigger"><span>⌁</span> Owner access</button>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Independent Android software</p>
+          <h1>Your apps.<br /><em>Your release notes.</em><br />One trusted place.</h1>
+          <p class="hero-text">A simple home for the Android apps made by Ankit Kumar Tripathy. Visitors can discover, search, and download the latest release — directly from the creator.</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="button primary">Browse the vault <span>↓</span></a>
+            <button class="button text-button" id="aboutButton">Why Anivo <span>↗</span></button>
+          </div>
+          <div class="trust-row"><span class="status-dot"></span> Published directly by Ankit Kumar Tripathy</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="featured-card">
+            <div class="featured-top"><span class="mini-icon green">✦</span><span class="pill">LATEST BUILD</span></div>
+            <div><p class="mono">HABIT ATLAS</p><h2>v2.4.0</h2><p class="release">Published today · 18.7 MB</p></div>
+            <div class="card-line"><span></span></div>
+            <div class="featured-bottom"><span>Stable channel</span><span>↓ GET APK</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog wrap" id="catalog">
+        <div class="section-head"><div><p class="eyebrow"><span></span> THE CATALOG</p><h2>Find your next install.</h2></div><p class="app-count" id="appCount">03 APPS AVAILABLE</p></div>
+        <div class="search-area">
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search apps, tools, or categories..." autocomplete="off" /></label>
+          <div class="filters" id="filters"><button class="filter active" data-filter="All">All apps</button><button class="filter" data-filter="Productivity">Productivity</button><button class="filter" data-filter="Education">Education</button><button class="filter" data-filter="Games">Games</button><button class="filter" data-filter="Other">Other</button></div>
+        </div>
+        <div class="app-grid" id="appGrid"></div>
+        <p class="empty" id="emptyState" hidden>No apps match that search yet.</p>
+      </section>
+
+      <section class="process wrap" id="how-it-works">
+        <div class="process-title"><p class="eyebrow"><span></span> SIMPLE BY DESIGN</p><h2>From my build<br />to your phone.</h2></div>
+        <div class="steps"><article><span class="step-num">01</span><h3>I publish</h3><p>I upload an APK, add the version number, and describe what’s new.</p></article><article><span class="step-num">02</span><h3>You discover</h3><p>Search the catalog to find an app that fits what you need.</p></article><article><span class="step-num">03</span><h3>You install</h3><p>Download the latest stable APK directly, with no middleman.</p></article></div>
+      </section>
+    </main>
+
+    <footer class="wrap"><a class="brand" href="#top"><span class="brand-mark">AKT</span><span class="brand-copy">ANI<span class="accent">VO</span><small>CREATED BY ANKIT KUMAR TRIPATHY</small></span></a><p>Designed &amp; built by <strong>Ankit Kumar Tripathy</strong></p><p class="mono">© <span id="year"></span> ANIVO</p></footer>
+
+    <dialog id="adminDialog" class="modal login-modal">
+      <button class="close" data-close="adminDialog" aria-label="Close">×</button>
+      <p class="eyebrow"><span></span> PRIVATE AREA</p><h2>Owner access</h2><p>Manage the apps and releases shown in your public vault.</p>
+      <form id="loginForm"><label>Access key<input id="password" type="password" placeholder="Enter your access key" required /></label><p class="form-message" id="loginMessage"></p><button class="button primary" type="submit">Enter dashboard <span>→</span></button></form>
+      <p class="hint">Private dashboard · created for Ankit Kumar Tripathy</p>
+    </dialog>
+
+    <dialog id="dashboardDialog" class="modal dashboard-modal">
+      <button class="close" data-close="dashboardDialog" aria-label="Close">×</button>
+      <div class="dashboard-heading"><div><p class="eyebrow"><span></span> OWNER CONSOLE</p><h2>Publish a release.</h2></div><button class="logout" id="logoutButton">Lock dashboard</button></div>
+      <div class="dashboard-layout">
+        <form id="uploadForm" class="upload-form">
+          <div class="drop-zone" id="dropZone"><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required /><span class="upload-icon">↑</span><strong id="fileName">Choose an APK file</strong><small>APK files only · click or drop here</small></div>
+          <div class="two-col"><label>App name<input id="appName" required placeholder="e.g. Focus Timer" /></label><label>Version<input id="version" required placeholder="e.g. 1.0.0" /></label></div>
+          <div class="two-col"><label>Category<select id="category"><option>Productivity</option><option>Education</option><option>Games</option><option>Other</option></select></label><label>App icon image<input id="appIcon" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /><small class="field-help">Upload the icon used by this APK (optional).</small></label></div>
+          <label>Short description<textarea id="description" required placeholder="What does the app help people do?"></textarea></label>
+          <label>What’s new?<textarea id="notes" required placeholder="Describe this version’s improvements."></textarea></label>
+          <button class="button primary" type="submit">Publish release <span>↑</span></button>
+        </form>
+        <aside class="release-list"><p class="mono">PUBLISHED APPS</p><div id="manageList"></div></aside>
+      </div>
+    </dialog>
+
+    <dialog id="detailsDialog" class="modal details-modal"><button class="close" data-close="detailsDialog" aria-label="Close">×</button><div id="detailsContent"></div></dialog>
+    <dialog id="aboutDialog" class="modal about-modal"><button class="close" data-close="aboutDialog" aria-label="Close">×</button><p class="eyebrow"><span></span> WHY ANIVO</p><h2>Your release channel, without the clutter.</h2><p>Anivo gives independent Android builders a straightforward public catalog. You control every upload, every version, and every download link. Visitors get a clear, search-first way to find your work.</p><button class="button primary" data-close="aboutDialog">Explore apps <span>↓</span></button></dialog>
+    <div id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
